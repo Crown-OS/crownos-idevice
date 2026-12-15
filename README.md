@@ -1,3 +1,9 @@
+> **CrownOS fork** of [Derrors/idevice](https://github.com/Derrors/idevice), itself a fork of
+> [jkcoxson/idevice](https://github.com/jkcoxson/idevice) (MIT). Used by
+> [crownos-phone-control](https://github.com/Crown-OS/crownos-phone-control). The only change:
+> requests to Apple's TSS signing server identify as `CrownOS-phone-control/1.0` instead of
+> Apple's own client name (`idevice/src/tss.rs`).
+
 # idevice
 
 A pure Rust library for interacting with iOS services.

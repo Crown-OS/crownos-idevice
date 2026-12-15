@@ -16,6 +16,11 @@ const TSS_CLIENT_VERSION_STRING: &str = "libauthinstall-1033.0.2";
 /// Apple's TSS endpoint URL
 const TSS_CONTROLLER_ACTION_URL: &str = "http://gs.apple.com/TSS/controller?action=2";
 
+/// The `User-Agent` sent to Apple's TSS server. It names this project honestly instead of
+/// presenting the request as Apple's own client (`InetURL/1.0`). Apple accepts it: tested on
+/// iOS 27.3 with a Cryptex1 developer disk image personalization (`STATUS=0&MESSAGE=SUCCESS`).
+pub const TSS_USER_AGENT: &str = "CrownOS-phone-control/1.0";
+
 /// Represents a TSS request to Apple's signing server
 #[derive(Debug)]
 pub struct TSSRequest {
@@ -83,7 +88,7 @@ impl TSSRequest {
         let res = crate::http::HttpRequest::post(TSS_CONTROLLER_ACTION_URL)
             .header("Cache-Control", "no-cache")
             .header("Content-type", "text/xml; charset=\"utf-8\"")
-            .header("User-Agent", "InetURL/1.0")
+            .header("User-Agent", TSS_USER_AGENT)
             .body(plist_to_xml_bytes(&self.inner))
             .send()
             .await?
